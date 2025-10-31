@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClimaSense</title>
+    <link rel="icon" href="app.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <h1>ClimaSense</h1>
+        <div class="controls">
+            <input id="city-input" placeholder="Search city..." />
+            <button id="search-button">Search</button>
+            <button id="gps-button">Use GPS</button>
+            <select id="unit-select">
+                <option value="c">°C</option>
+                <option value="f">°F</option>
+                <option value="k">K</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <section class="card current">
+            <h2 id="city-name">--</h2>
+            <p id="date-time">--</p>
+            <img id="weather-icon" src="clear-day.png" alt="icon" />
+            <div id="temperature">--°C</div>
+            <div id="description">--</div>
+
+            <ul class="stats" id="stats">
+                <li><span>AQI</span><strong id="aqi">--</strong></li>
+                <li><span>Wind</span><strong id="wind">--</strong></li>
+                <li><span>Wind Dir</span><strong id="wind-dir">--</strong></li>
+                <li><span>Precip</span><strong id="precip">--</strong></li>
+                <li><span>Humidity</span><strong id="humidity">--</strong></li>
+                <li><span>Visibility</span><strong id="visibility">--</strong></li>
+            </ul>
+
+            <div class="actions">
+                <button id="save-button" class="btn save">★ Save</button>
+                <button id="export-button" class="btn export">⇩ Export CSV</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Next 24h Temperature</h3>
+            <p class="source-text">Data from Open-Meteo · Visual Crossing · OpenWeatherMap</p>
+            <div class="chart-container">
+                <canvas id="hourly-chart" width="1000" height="380"></canvas>
+                <div id="chart-tooltip" class="chart-tooltip"></div>
+            </div>
+            <div class="legend">
+                <span class="key key-om"></span> Open-Meteo
+                <span class="key key-vc"></span> Visual Crossing
+                <span id="legend-owm"><span class="key key-owm"></span> OpenWeatherMap</span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>7-Day Forecast</h3>
+            <div id="daily-forecast" class="grid"></div>
+        </section>
+
+        <section class="card">
+            <h3>Next 24h (List)</h3>
+            <div id="hourly-list" class="hourly-list"></div>
+        </section>
+
+        <section class="card">
+            <h3>Favorites</h3>
+            <div id="favorites" class="favorites"></div>
+        </section>
+    </main>
+
+    <footer>
+        <small>© 2025 ClimaSense — Data sources: Open-Meteo, Visual Crossing, OpenWeatherMap</small>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
